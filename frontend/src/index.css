@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 164 100% 14%; /* #004534 converted approx to hsl */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 164 100% 14%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 164 100% 14%;
+ 
+    --primary: 164 100% 14%; /* #004534 */
+    --primary-foreground: 78 100% 69%; /* #D3FF62 */
+ 
+    --secondary: 78 100% 69%; /* #D3FF62 */
+    --secondary-foreground: 164 100% 14%;
+ 
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+ 
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 164 100% 14%;
+ 
+    --radius: 0.5rem;
+
+    /* Playbook specific variables mapped */
+    --bg-page: #FAFFEE;
+    --bg-card: #FAFAFF;
+    --text-primary: #004534;
+    --brand-primary: #D3FF62;
+    --brand-dark: #004534;
+  }
+ 
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    /* Dark mode implementation if needed, but playbook focuses on light/clean */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[var(--bg-page)] text-[var(--text-primary)];
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Playbook Custom Classes */
+.btn-primary {
+  @apply bg-brand-primary text-brand-dark px-8 py-3.5 rounded-full font-semibold transition-all duration-200 hover:bg-brand-hover hover:text-white hover:-translate-y-0.5 hover:shadow-lg inline-flex items-center justify-center;
+}
+
+.btn-secondary {
+  @apply bg-transparent border-2 border-brand-dark text-brand-dark px-8 py-3 rounded-full font-semibold transition-all duration-200 hover:bg-brand-dark hover:text-white hover:-translate-y-0.5 inline-flex items-center justify-center;
+}
+
+.network-card {
+  @apply bg-white rounded-[32px] p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-gray-100;
+}
+
+.display-large {
+    @apply text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-brand-dark;
+}
+
+.heading-2 {
+    @apply text-3xl md:text-4xl font-bold text-brand-dark mb-4;
+}
